@@ -41,7 +41,7 @@ Most of them are my own count, up to 24 December 2026, 14:28 in Sweden, the mome
 - The same counter books one answer several times. In the transcripts I still have, 46% of it was real, so the slides use half. The days from 8 to 20 October were counted before Claude Code deleted them, and that one number is written into `usage.py`.
 - Cursor starts on 5 June 2025. It kept a token count for 1,504 of its answers, the last one in January 2026.
 - Codex has no token count for 25 of its 375 sessions. 22 of those never got an answer, and three were code reviews on 7 September 2026.
-- Empryo keeps a repeated prompt once, so its prompt count is a floor. Its usage log is complete from September 2026 and its session files start on 24 September, so my first prompts to it, in May and July, have almost no tokens or tool calls.
+- Empryo keeps a repeated prompt once, with the time I last typed it. Its prompt count is a floor, and a later run comes out a few lower. Its usage log is complete from September 2026 and its session files start on 24 September, so my first prompts to it, in May and July, have almost no tokens or tool calls.
 - opencode and DevPass Code used 12 million tokens. They are in the total, but too few to show.
 - 27 prompts came from Cursor's fix button, and another assistant wrote about 70, on 15, 16 and 21 December. They are in the total. "wtf" and "thanks" leave out quotes and pasted text.
 - Ten test prompts in Copilot, Cline and oh-my-pi are left out.

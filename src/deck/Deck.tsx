@@ -76,6 +76,13 @@ export function Deck() {
   }, [at, go, narrow]);
 
   useEffect(() => {
+    if (!narrow) return;
+    const show = () => document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    show();
+    document.fonts.ready.then(show);
+  }, [narrow]);
+
+  useEffect(() => {
     if (!narrow || !root.current) return;
     const seen = new IntersectionObserver(
       (es) => {
