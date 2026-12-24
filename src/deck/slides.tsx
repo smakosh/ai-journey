@@ -281,7 +281,7 @@ function Gateway() {
         <Figure n={fmt(g.gateway.opened)}>pull requests from me, {fmt(g.gateway.merged)} merged</Figure>
         <Figure n={fmt(g.gateway.stars)}>GitHub stars</Figure>
         <Figure n="214 billion">tokens routed for customers in the first year</Figure>
-        <Figure n="$470,000">in revenue that first year</Figure>
+        <Figure n="34.4 million">requests answered in the first year</Figure>
       </At>
       <Source>
         First-year figures are the ones I published in <a href="https://smakosh.com/blog/building-llm-gateway">How we built LLM Gateway</a>. The rest was counted on 24 December 2026.
