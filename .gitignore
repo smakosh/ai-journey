@@ -7,3 +7,4 @@ film/audio/*.wav
 film/audio/takes/
 .DS_Store
 .empryo/
+__pycache__/
