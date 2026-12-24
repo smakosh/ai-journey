@@ -297,7 +297,7 @@ function Gateway() {
 
 const FIRST: [string, string, string][] = [
   ["Cursor", "5 June 2025", "Implement the business logic for the chatbot using our gateway API"],
-  ["Claude Code", "22 October 2025", "Something is causing an API route to be called multiple times... spamming our resources"],
+  ["Claude Code", "22 October 2025", "In apps/playground: Something is causing an API route to be called multiple times..."],
   ["Codex", "19 March 2026", "Hi"],
   ["opencode", "17 April 2026", "Go through this project and summarize the tech used"],
   ["Empryo", "7 May 2026", "Hello"],
@@ -620,7 +620,7 @@ const MADE: [string, string, string, string][] = [
   ["clanker", "Clanker Support", "A support agent that answers from your docs", "https://clankersupport.com"],
   ["zeus", "ZeusQA", "Describe a test, a real browser runs it", "https://zeusqa.ai"],
   ["roomkit", "Roomkit", "Furnish a room before buying a chair", "https://smakosh.github.io/roomkit-build-story/"],
-  ["lounge", "Lounge", "Chat, image and video studios, on the web and on iPhone", "https://lounge.llmgateway.io"],
+  ["lounge", "Lounge", "Chat, image and video studios on the web. The iPhone app is in beta.", "https://lounge.llmgateway.io"],
 ];
 
 function Made() {
@@ -750,10 +750,10 @@ function Method() {
       <Title>How this was counted</Title>
       <At x={5} y={4.25} w={8.25} className="method">
         <h3>GitHub</h3>
-        <p>Pull requests, reviews, issues and commits come from its search, which only sees repositories I can still open. Active days come from my profile’s calendar.</p>
+        <p>Pull requests, reviews, issues and commits come from its search, which only sees repositories I can still open. Contributions come from my profile, stars and blog posts from the repositories.</p>
         <h3>Prompts</h3>
         <p>
-          The history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac. Cursor starts on 5 June 2025, so earlier use is missing. Empryo keeps a repeated prompt once. {prompts.cursorFixButton} came from Cursor’s fix button, and another assistant wrote a few dozen in December.
+          The history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac. Cursor starts on 5 June 2025, so earlier use is missing. Empryo keeps repeats once. {prompts.cursorFixButton} came from Cursor’s fix button, and another assistant wrote a few dozen in December.
         </p>
       </At>
       <At x={13.9} y={4.25} w={8.25} className="method">
