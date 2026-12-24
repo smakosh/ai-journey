@@ -1,5 +1,5 @@
 import { type ComponentType, useEffect, useMemo, useState } from "react";
-import { AgentLabel, Calendar, ClaudeDays, Clock, CostCurve, MISSING, NeuronDrawing, NeuronPlot, PromptBars, PullRequests, Tally, TokenField, Week } from "../shared/charts";
+import { AgentLabel, Calendar, ClaudeDays, Clock, CostCurve, MISSING, NeuronDrawing, NeuronPlot, PARTLY, PromptBars, PullRequests, Tally, TokenField, Week } from "../shared/charts";
 import { fmt, journey, line } from "../shared/data";
 import { Sketch } from "../shared/icons";
 import { Handwriting, Line } from "../shared/ink";
@@ -753,7 +753,7 @@ function Method() {
         <p>Pull requests, reviews, issues and commits come from its search, which only sees repositories I can still open. Contributions come from my profile, stars and blog posts from the repositories.</p>
         <h3>Prompts</h3>
         <p>
-          The history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac. Cursor starts on 5 June 2025, so earlier use is missing. Empryo keeps repeats once. {prompts.cursorFixButton} came from Cursor’s fix button, and another assistant wrote a few dozen in December.
+          The history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac. Cursor starts on 5 June 2025, so earlier use is missing. Empryo keeps repeats once. {prompts.cursorFixButton} came from Cursor’s fix button, and another assistant wrote about 70 in December.
         </p>
       </At>
       <At x={13.9} y={4.25} w={8.25} className="method">
@@ -765,7 +765,7 @@ function Method() {
         <p>Tool calls, helpers and computer use come from Empryo’s session files, which start on 24 September.</p>
       </At>
       <At x={5} y={13.55} w={26} className="lost">
-        <p>My prompts to Claude Code, one bar a day. Its token counter has nothing for the red days, and only part of a few next to them.{narrow && ` Red: ${MISSING}.`}</p>
+        <p>My prompts to Claude Code, by day. Its token counter has nothing for the red days, and only part of {PARTLY}.{narrow && ` Red: ${MISSING}.`}</p>
         <ClaudeDays p={p} narrow={narrow} />
       </At>
       <At x={22.75} y={4.25} w={8.25} className="method">

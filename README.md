@@ -1,6 +1,6 @@
 # One line in a notebook
 
-Around 2017 I wrote this in a notebook: "My skills will be about solving real life problems with JS/Python by making web/mobile apps empowered with AI."
+Around 2017 I wrote this in a notebook: "My skills will be about solving real life problems with js/python by making web/mobile apps empowered with Ai."
 
 These are the nine years after it, as slides: **[smakosh.github.io/ai-journey](https://smakosh.github.io/ai-journey/)**
 
@@ -10,7 +10,7 @@ Use the arrow keys, swipe, or press `o` for the contents and `f` for full screen
 
 ## How to read it
 
-Blue is me, by hand. Yellow is with AI. Red is what went wrong. The handwriting at the bottom of each slide shows which words of the line were true at that point.
+Blue is me, by hand. Yellow is with AI. Red is what went wrong. The handwriting at the bottom shows which words of the line were true at that point.
 
 ## Where the numbers come from
 
@@ -22,7 +22,7 @@ Most of them are my own count, up to 24 December 2026, 14:28 in Sweden, the mome
 | `scripts/usage.py` | Empryo's usage log, Codex's session table, the message counts of Cursor, opencode and DevPass Code, Claude Code's statistics and transcripts | tokens, cost, and the days Claude Code has no count for |
 | `scripts/empryo_sessions.py` | Empryo's session files | tool calls, helper agents and computer use |
 | `scripts/prompts.py` | The local history of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo | every prompt, kept on my machine |
-| `scripts/collect.py` | The files the other four wrote | `data/journey.json` and `data/oss.json`, totals only |
+| `scripts/collect.py` | The files the other four wrote | `data/journey.json` and `data/oss.json`, counts and dates, never the text of a prompt |
 
 `scripts/count.sh` runs all five. They read my files and my GitHub login, so you can check how I counted, but a run on your machine counts you.
 
@@ -36,12 +36,14 @@ Most of them are my own count, up to 24 December 2026, 14:28 in Sweden, the mome
 
 ### What is missing or estimated
 
-- Claude Code's token counter has nothing before 26 December 2025, from 18 February to 10 April 2026, from 12 to 21 April, from 11 to 21 June, from 22 to 31 July, on 7 September and from 21 to 28 October. Of my 6,639 prompts to it, 2,313 belong to sessions that began on those days, so the real token total is higher. I typed nothing into it from 21 to 28 October. A few days next to the gaps are only partly there: on 11 April, 22 June and 1 to 3 August it has 13 of the 33 sessions I began.
+- Claude Code's token counter has nothing before 26 December 2025, from 18 February to 10 April 2026, from 12 to 21 April, from 11 to 21 June, from 22 to 31 July, on 7 September and from 21 to 28 October. Of my 6,639 prompts to it, 2,313 belong to sessions that began on those days, so the real token total is higher. On 7 September I only typed `/usage` and `/exit`, and from 21 to 28 October nothing at all.
+- It has only part of five other days: 11 April, 22 June, 1 and 2 August and 9 September. I began 29 sessions with a real prompt on them, and it has 9. On 4 July and 3 August it is also one session short, but in both of those I typed one prompt and left with `/exit` 1.6 seconds later, so nothing is missing. It books a session on the day it began, so a day on which I only carried on with older sessions has no entry, and nothing is missing there either.
 - The same counter books one answer several times. In the transcripts I still have, 46% of it was real, so the slides use half. The days from 8 to 20 October were counted before Claude Code deleted them, and that one number is written into `usage.py`.
 - Cursor starts on 5 June 2025. It kept a token count for 1,504 of its answers, the last one in January 2026.
+- Codex has no token count for 25 of its 375 sessions. 22 of those never got an answer, and three were code reviews on 7 September 2026.
 - Empryo keeps a repeated prompt once, so its prompt count is a floor. Its usage log is complete from September 2026 and its session files start on 24 September, so my first prompts to it, in May and July, have almost no tokens or tool calls.
 - opencode and DevPass Code used 12 million tokens. They are in the total, but too few to show.
-- 27 prompts came from Cursor's fix button, and another assistant wrote a few dozen in December. They are in the total. "wtf" and "thanks" leave out quotes and pasted text.
+- 27 prompts came from Cursor's fix button, and another assistant wrote about 70, on 15, 16 and 21 December. They are in the total. "wtf" and "thanks" leave out quotes and pasted text.
 - Ten test prompts in Copilot, Cline and oh-my-pi are left out.
 - GitHub's search only sees repositories I can still open.
 

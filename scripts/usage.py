@@ -1,6 +1,6 @@
 """Token counters: Empryo's usage log, Codex's session table, the message counts of Cursor, opencode and DevPass Code, and Claude Code's statistics.
 
-Claude Code books a session on the day it began. A day is missing when its statistics have no entry for it and its transcripts are gone. Gaps shorter than a week only count when a session began in them. Some days have an entry, but fewer sessions than I began."""
+Claude Code books a session on the day it began. A day is missing when its statistics have no entry for it and its transcripts are gone. Gaps shorter than a week only count when a session began in them. Some days have an entry, but fewer sessions than I began. A session counts as begun when I typed more than a command, and stayed at least five seconds for the answer."""
 import collections, datetime, glob, itertools, json, re
 
 from common import CUTOFF, CUTOFF_MS, HOME, db, save
@@ -77,7 +77,12 @@ span = [first + datetime.timedelta(n) for n in range((CUTOFF.date() - first).day
 counted = {day(d["date"]) for d in stats["dailyActivity"]} | {d for d in span if day(GAP["from"]) <= d <= day(GAP["to"]) or d >= kept_from}
 runs = [list(g) for missing, g in itertools.groupby(span, lambda d: d not in counted) if missing]
 missing = [[str(r[0]), str(r[-1])] for r in runs if len(r) >= 7 or set(r) & set(began.values())]
-asked = collections.Counter(began[k] for k in {session(d) for d in typed if not re.fullmatch(r"/[\w:-]*|exit|", d["display"].strip())})
+said = collections.defaultdict(list)
+for d in sorted(typed, key=lambda d: d["timestamp"]):
+    said[session(d)].append((d["timestamp"] / 1000, d["display"].strip()))
+command = re.compile(r"/[\w:-]*|exit|")
+left = lambda rows, i: i + 1 < len(rows) and rows[i + 1][1] in ("exit", "/exit") and rows[i + 1][0] - rows[i][0] < 5
+asked = collections.Counter(began[k] for k, rows in said.items() if any(not command.fullmatch(text) and not left(rows, i) for i, (_, text) in enumerate(rows)))
 partly = [[d["date"], d["sessionCount"], asked[day(d["date"])]] for d in stats["dailyActivity"] if asked[day(d["date"])] > d["sessionCount"]]
 kept, lost = [0] * len(span), [0] * len(span)
 for d in typed:

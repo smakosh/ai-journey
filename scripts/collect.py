@@ -1,4 +1,4 @@
-"""Turns the raw counts into data/journey.json and data/oss.json. Only totals leave the raw folder."""
+"""Turns the raw counts into data/journey.json and data/oss.json. Only counts and dates leave the raw folder."""
 import collections, datetime, json, os, pathlib, re
 
 from common import CUTOFF, LAST_FULL_DAY, RAW, ROOT, load

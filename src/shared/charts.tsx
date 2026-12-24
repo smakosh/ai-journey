@@ -331,7 +331,15 @@ function missingDays(short = false) {
   });
 }
 
-export const MISSING = new Intl.ListFormat("en-GB").format(missingDays());
+const inWords = (days: string[]) => new Intl.ListFormat("en-GB").format(days);
+const partly = claude.partly.reduce<number[][]>((runs, [iso]) => {
+  const [, m, d] = String(iso).split("-").map(Number);
+  const run = runs.at(-1);
+  return run && run[0] === m && run.at(-1) === d - 1 ? [...runs.slice(0, -1), [...run, d]] : [...runs, [m, d]];
+}, []);
+
+export const MISSING = inWords(missingDays());
+export const PARTLY = inWords(partly.map(([m, ...d]) => `${d.length > 1 ? `${d[0]} ${d.length > 2 ? "to" : "and"} ${d.at(-1)}` : d[0]} ${MONTHS[m - 1]}`));
 
 export function ClaudeDays({ p, narrow }: Chart) {
   const { from, kept, lost, missing } = claude;
@@ -343,7 +351,7 @@ export function ClaudeDays({ p, narrow }: Chart) {
   const x = (iso: string) => ((Date.parse(iso) - Date.parse(from)) / 864e5) * step;
   const labels = missingDays(true);
   return (
-    <svg {...box(W, H + (narrow ? 24 : 39))} role="img" aria-label={`My prompts to Claude Code per day. Its token counter has nothing for these days: ${MISSING}. It has only part of a few days next to them.`}>
+    <svg {...box(W, H + (narrow ? 24 : 39))} role="img" aria-label={`My prompts to Claude Code per day. Its token counter has nothing for these days: ${MISSING}. It has only part of ${PARTLY}.`}>
       {kept.map((n, i) => (n + lost[i] ? <rect key={i} x={i * step} y={H - (n + lost[i]) * grow} width={step * 0.85} height={(n + lost[i]) * grow} fill={lost[i] > n ? "var(--red)" : "var(--ink)"} /> : null))}
       <line x1={0} y1={H} x2={W} y2={H} stroke="var(--ink)" strokeWidth={narrow ? 8 : 3} />
       {missing.map(([a, b], i) => (
