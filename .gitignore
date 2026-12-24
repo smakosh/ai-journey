@@ -1,0 +1,9 @@
+.data/
+node_modules/
+out/
+dist/
+public/film/
+film/audio/*.wav
+film/audio/takes/
+.DS_Store
+.empryo/

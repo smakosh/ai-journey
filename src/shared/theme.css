@@ -1,0 +1,69 @@
+:root {
+  --u: min(calc(100vw / 1920), calc(100svh / 1080));
+  --m: calc(var(--u) * 60);
+  --print: "Besley", "Rockwell", Georgia, serif;
+  --plain: "Schibsted", "Helvetica Neue", Arial, sans-serif;
+  --typed: "Spline Mono", "SF Mono", Menlo, monospace;
+}
+
+.paper {
+  --bg: #ece7f3;
+  --bg-hi: #f7f4fb;
+  --thin: rgb(140 112 196 / 0.2);
+  --rule: rgb(140 112 196 / 0.52);
+  --marge: #dd5479;
+  --ink: #232c86;
+  --text: #1b2050;
+  --soft: #565b94;
+  --pencil: #a9a3bd;
+  --hl: #f3f052;
+  --hl-text: #1b2050;
+  --red: #c62b3b;
+}
+
+.carbon {
+  --bg: #15173f;
+  --bg-hi: #20235a;
+  --thin: rgb(150 140 235 / 0.1);
+  --rule: rgb(150 140 235 / 0.26);
+  --marge: #b8486e;
+  --ink: #dcd7f7;
+  --text: #f1eefc;
+  --soft: #a9a6d8;
+  --pencil: #5a5c94;
+  --hl: #f3f052;
+  --hl-text: #15173f;
+  --red: #ff7d88;
+}
+
+.paper,
+.carbon {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.ruled {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--rule) 0 max(1px, calc(var(--u) * 1.4)), transparent 0),
+    linear-gradient(to bottom, var(--rule) 0 max(1px, calc(var(--u) * 1.4)), transparent 0),
+    linear-gradient(to bottom, var(--thin) 0 max(1px, calc(var(--u) * 1)), transparent 0);
+  background-size: var(--m) var(--m), var(--m) var(--m), var(--m) calc(var(--m) / 4);
+  background-position: var(--gx, 0) var(--gy, 0);
+}
+
+.word {
+  display: inline-block;
+  background: var(--word, var(--ink));
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+svg text { font-family: var(--plain); fill: var(--text); }
+svg .print { font-family: var(--print); font-weight: 800; }
+svg .typed { font-family: var(--typed); }
+svg .soft { fill: var(--soft); }
+svg .red { fill: var(--red); }

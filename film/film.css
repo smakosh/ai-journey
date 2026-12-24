@@ -1,0 +1,14 @@
+*, *::before, *::after { box-sizing: border-box; }
+:root { --u: 1px; }
+.film { font-family: var(--plain); overflow: hidden; }
+.film p, .film h1, .film h2 { margin: 0; }
+.say { display: block; font-family: var(--print); font-weight: 800; letter-spacing: -0.022em; line-height: 1; color: var(--text); }
+.say .chunk { display: inline-block; overflow: hidden; vertical-align: baseline; padding: 0.12em 0.02em 0.26em; margin: -0.12em 0.24em -0.26em 0; white-space: pre; }
+.say .chunk > span { display: inline-block; will-change: transform; }
+.say .marked { background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 38% / 100% 78%; color: var(--hl-text); padding: 0 0.12em; }
+.typed { font-family: var(--typed); }
+.tally { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.agent-label { display: flex; align-items: center; gap: 15px; font-size: 30px; line-height: 45px; }
+.agent-label i { width: 45px; height: 24px; border: 2.5px solid var(--ink); }
+.big-sketch .sketch { width: 900px; height: 696px; display: block; }
+.film * { transition: none !important; }
