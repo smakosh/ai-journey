@@ -36,7 +36,7 @@ Most of them are my own count, up to 24 December 2026, 14:28 in Sweden, the mome
 
 ### What is missing or estimated
 
-- Claude Code's token counter has nothing before 26 December 2025, from 18 February to 10 April 2026, from 12 to 21 April, from 11 to 21 June, from 22 to 31 July, on 7 September and from 21 to 28 October. Of my 6,639 prompts to it, 2,313 belong to sessions that began on those days, so the real token total is higher. I typed nothing into it from 21 to 28 October.
+- Claude Code's token counter has nothing before 26 December 2025, from 18 February to 10 April 2026, from 12 to 21 April, from 11 to 21 June, from 22 to 31 July, on 7 September and from 21 to 28 October. Of my 6,639 prompts to it, 2,313 belong to sessions that began on those days, so the real token total is higher. I typed nothing into it from 21 to 28 October. A few days next to the gaps are only partly there: on 11 April, 22 June and 1 to 3 August it has 13 of the 33 sessions I began.
 - The same counter books one answer several times. In the transcripts I still have, 46% of it was real, so the slides use half. The days from 8 to 20 October were counted before Claude Code deleted them, and that one number is written into `usage.py`.
 - Cursor starts on 5 June 2025. It kept a token count for 1,504 of its answers, the last one in January 2026.
 - Empryo keeps a repeated prompt once, so its prompt count is a floor. Its usage log is complete from September 2026 and its session files start on 24 September, so my first prompts to it, in May and July, have almost no tokens or tool calls.

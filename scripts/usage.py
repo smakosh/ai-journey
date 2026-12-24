@@ -1,7 +1,7 @@
 """Token counters: Empryo's usage log, Codex's session table, the message counts of Cursor, opencode and DevPass Code, and Claude Code's statistics.
 
-Claude Code books a session on the day it began. A day is missing when its statistics have no entry for it and its transcripts are gone."""
-import collections, datetime, glob, itertools, json
+Claude Code books a session on the day it began. A day is missing when its statistics have no entry for it and its transcripts are gone. Gaps shorter than a week only count when a session began in them. Some days have an entry, but fewer sessions than I began."""
+import collections, datetime, glob, itertools, json, re
 
 from common import CUTOFF, CUTOFF_MS, HOME, db, save
 
@@ -76,6 +76,9 @@ first = min(began.values())
 span = [first + datetime.timedelta(n) for n in range((CUTOFF.date() - first).days + 1)]
 counted = {day(d["date"]) for d in stats["dailyActivity"]} | {d for d in span if day(GAP["from"]) <= d <= day(GAP["to"]) or d >= kept_from}
 runs = [list(g) for missing, g in itertools.groupby(span, lambda d: d not in counted) if missing]
+missing = [[str(r[0]), str(r[-1])] for r in runs if len(r) >= 7 or set(r) & set(began.values())]
+asked = collections.Counter(began[k] for k in {session(d) for d in typed if not re.fullmatch(r"/[\w:-]*|exit|", d["display"].strip())})
+partly = [[d["date"], d["sessionCount"], asked[day(d["date"])]] for d in stats["dailyActivity"] if asked[day(d["date"])] > d["sessionCount"]]
 kept, lost = [0] * len(span), [0] * len(span)
 for d in typed:
     at = (datetime.datetime.fromtimestamp(d["timestamp"] / 1000).date() - first).days
@@ -87,7 +90,7 @@ out = {
     "cursor": {"tokens": cursor, "turns": turns},
     "opencode": {"tokens": opencode},
     "claude": {"statsPage": page, "statsPageUntil": stats["lastComputedDate"], "gap": GAP, "transcripts": per_line, "counter": page + GAP["tokens"] + per_line, "onceShare": round(per_answer / per_line, 3) if per_line else None},
-    "claudeDays": {"from": str(first), "kept": kept, "lost": lost, "missing": [[str(r[0]), str(r[-1])] for r in runs if len(r) >= 7]},
+    "claudeDays": {"from": str(first), "kept": kept, "lost": lost, "missing": missing, "partly": partly},
 }
 save("usage.json", out)
-print("usage:", json.dumps({k: v["total"] if k == "empryo" else v for k, v in out.items() if k != "claudeDays"}), "missing:", out["claudeDays"]["missing"], sum(lost), "prompts")
+print("usage:", json.dumps({k: v["total"] if k == "empryo" else v for k, v in out.items() if k != "claudeDays"}), "missing:", missing, sum(lost), "prompts, partly:", partly)
