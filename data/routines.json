@@ -1,0 +1,12 @@
+[
+  { "name": "New model watcher", "when": "every 2 hours", "does": "posts new models on X", "every": "2h" },
+  { "name": "Daily stats", "when": "daily, 17:07", "does": "posts a chart on X", "every": "day" },
+  { "name": "React audit", "when": "Mondays, 08:00", "does": "opens a pull request", "every": "monday" },
+  { "name": "Traffic report", "when": "Mondays, 10:00", "does": "posts to Discord", "every": "monday" },
+  { "name": "Weekly stats", "when": "Mondays, 16:37", "does": "posts a chart on X", "every": "monday" },
+  { "name": "Page speed audit", "when": "1st and 15th, 09:07", "does": "opens a pull request", "every": "1,15" },
+  { "name": "SEO and AI search audit", "when": "1st of the month, 11:00", "does": "posts to Discord", "every": "1" },
+  { "name": "Security audit", "when": "1st of the month, 11:00", "does": "reports what it finds", "every": "1" },
+  { "name": "Monthly stats", "when": "1st of the month, 15:07", "does": "posts a chart on X", "every": "1" },
+  { "name": "GDPR audit", "when": "every quarter", "does": "checks who handles data", "every": "1" }
+]

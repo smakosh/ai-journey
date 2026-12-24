@@ -45,8 +45,9 @@ mark { color: var(--hl-text); background: var(--hl); padding: 0 0.14em; margin: 
 .row4 { grid-template-columns: repeat(4, 1fr); }
 .figure { display: flex; flex-direction: column; }
 .figure b { font: 800 calc(var(--u) * 52) / calc(var(--u) * 60) var(--print); letter-spacing: -0.02em; white-space: nowrap; }
-.figure span { font-size: calc(var(--u) * 25); line-height: calc(var(--u) * 30); color: var(--soft); text-wrap: pretty; }
+.figure > span { font-size: calc(var(--u) * 25); line-height: calc(var(--u) * 30); color: var(--soft); text-wrap: pretty; }
 .row3 .figure b { font-size: calc(var(--u) * 46); }
+.figure b .wrong-number { font: inherit; color: var(--red); }
 .stack { display: flex; flex-direction: column; gap: calc(var(--u) * 45); }
 
 .photo { display: block; width: 100%; height: auto; border: calc(var(--u) * 12) solid var(--bg-hi); }
@@ -164,7 +165,7 @@ a:has(.shot) { text-decoration: none; }
 .narrow .source { position: static; font-size: calc(var(--u) * 27); line-height: 1.45; order: 9; }
 .narrow .row3, .narrow .row4, .narrow .made, .narrow .fun, .narrow .rules { grid-template-columns: 1fr; gap: calc(var(--u) * 42); }
 .narrow .figure b { font-size: calc(var(--u) * 62); line-height: 1.2; white-space: normal; }
-.narrow .figure span, .narrow .made span:last-child { font-size: calc(var(--u) * 32); line-height: 1.4; }
+.narrow .figure > span, .narrow .made span:last-child { font-size: calc(var(--u) * 32); line-height: 1.4; }
 .narrow .pens { flex-direction: column; gap: calc(var(--u) * 24); }
 .narrow .pens p { font-size: calc(var(--u) * 36); }
 .narrow .stars li, .narrow .first li { grid-template-columns: 1fr; height: auto; padding: calc(var(--u) * 21) 0; border-bottom: 1px solid var(--rule); }

@@ -24,11 +24,12 @@ Everything is counted up to 24 December 2026, 14:28 in Sweden, the moment I aske
 | `scripts/prompts.py` | The local history of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo | every prompt, kept on my machine |
 | `scripts/collect.py` | The files the other four wrote | `data/journey.json` and `data/oss.json`, totals only |
 
-`scripts/count.sh` runs all five. They read my files and my GitHub login, so you can check how I counted, but a run on your machine counts you. Four things to know:
+`scripts/count.sh` runs all five. They read my files and my GitHub login, so you can check how I counted, but a run on your machine counts you. Five things to know:
 
 - Claude Code's counter books one answer several times. In the transcripts I still have, 46% of it was real, so the slides use half. The days from 8 to 20 October were counted before Claude Code deleted them, and that one number is written into `usage.py`. 21 to 28 October, March 2026 and everything before 26 December 2025 are missing.
 - Empryo keeps a repeated prompt once, so its prompt count is a floor.
 - 27 prompts came from Cursor's fix button, and a few dozen in December were written for me by another assistant. They are in the total. "wtf" and "thanks" leave out quotes and pasted text.
+- The ten routines were read from my claude.ai schedule on 24 December 2026 (`data/routines.json`). The marketing numbers are visitors from [the public report](https://smakosh.github.io/llmgateway-marketing-report/) (`data/marketing.json`).
 - Figures from my own articles (LLM Gateway's first year, the 42-hour run, the 50 personas, the airline forecast, the TV) are linked on their slides. The flowers are the training file of [my 2017 perceptron](https://github.com/smakosh/Perceptron-neural-net-from-scratch).
 
 ## Run it

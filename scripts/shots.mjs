@@ -23,7 +23,7 @@ if (width < 800) {
   console.log("overflow", await page.evaluate(() => document.documentElement.scrollWidth - innerWidth));
 } else {
   const ids = await page.evaluate(() => [...document.querySelectorAll("section")].map((s) => s.getAttribute("aria-label")));
-  const hashes = ["line", "page", "stars", "neuron", "stage", "hashtags", "gap", "tries", "gateway", "first-words", "tools", "words", "hours", "tokens", "work", "alone", "pull-requests", "days", "open-source", "apps", "side-quests", "wrong", "rules", "now", "sources"];
+  const hashes = ["line", "page", "stars", "neuron", "stage", "hashtags", "gap", "tries", "gateway", "first-words", "tools", "words", "hours", "tokens", "work", "alone", "routines", "marketing", "pull-requests", "days", "open-source", "apps", "side-quests", "wrong", "rules", "now", "sources"];
   for (let i = 0; i < ids.length; i++) {
     if (only && !only.split(",").includes(String(i + 1))) continue;
     await page.evaluate((h) => { location.hash = h; }, hashes[i]);

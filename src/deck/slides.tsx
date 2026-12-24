@@ -5,6 +5,7 @@ import { Sketch } from "../shared/icons";
 import { Handwriting, Line } from "../shared/ink";
 import { train } from "../shared/neuron";
 import { Merges } from "../shared/oss";
+import { Google, JANUARY, marketing, Routines, routines } from "../shared/work";
 import { At, Figure, Margin, Mark, Shot, Source, Title, useEased, useProgress, useStage } from "./kit";
 
 type Slide = { id: string; name: string; tone: "paper" | "carbon"; lit: number[]; marked?: number[]; className?: string; bare?: boolean; Body: ComponentType };
@@ -497,6 +498,59 @@ function Alone() {
   );
 }
 
+function Routine() {
+  const { narrow } = useStage();
+  const p = useProgress(2400, 250);
+  return (
+    <>
+      <Margin when="Routines">Claude runs these in the cloud, on a schedule.</Margin>
+      <Title>{JANUARY} runs are planned for January. I start none of them.</Title>
+      <At x={5} y={4.25} w={26}>
+        {narrow ? (
+          <ol className="stars">
+            {routines.map((r) => (
+              <li key={r.name}>
+                <time>{r.when}</time>
+                <b>{r.name}</b>
+                <span>{r.does}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <Routines p={p} />
+        )}
+      </At>
+      <At x={5} y={14} w={24}>
+        <p className="lead">A scheduled job becomes a routine only when it needs a model. The rest stays plain code, like the two traffic reports I moved back.</p>
+      </At>
+      <Source>My ten active routines on claude.ai, 24 December 2026. The small marks are the watcher, twelve times a day.</Source>
+    </>
+  );
+}
+
+function Marketing() {
+  const { narrow } = useStage();
+  const p = useProgress(2200, 250);
+  const { blog, changelog } = marketing.repository;
+  return (
+    <>
+      <Margin when="Marketing">One square up is 5,000 people arriving from Google in a quarter.</Margin>
+      <Title>Agents do most of the marketing work. I check it.</Title>
+      <At x={5} y={4.75} w={14}>
+        <Google p={p} narrow={narrow} />
+      </At>
+      <At x={21} y={4.5} w={10} className="stack">
+        <Figure n={`${blog} and ${changelog}`}>blog posts and changelog entries on llmgateway.io, next to guides, comparison pages, launch films and SEO audits</Figure>
+        <Figure n={`${marketing.tools.feb2026} to ${fmt(marketing.tools.sep2026)}`}>people a month on the free tools, February to September 2026. They read the live model list, so one new model updates them all.</Figure>
+        <Figure n={<span className="wrong-number">11 days</span>}>is what the first audit saw of 17 months. The agent had opened the wrong project, and I caught it.</Figure>
+      </At>
+      <Source>
+        Visitors from PostHog; the last bar stops on 27 September. This shows what happened, not what caused it. More in <a href="https://smakosh.com/blog/llm-gateway-marketing-takeaways">the article</a> and <a href="https://smakosh.github.io/llmgateway-marketing-report/presentation.html">its slides</a>.
+      </Source>
+    </>
+  );
+}
+
 function Output() {
   const { narrow } = useStage();
   const p = useProgress(2800, 200);
@@ -725,6 +779,8 @@ export const SLIDES: Slide[] = [
   { id: "tokens", name: "About 50 billion tokens", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Tokens },
   { id: "work", name: "How one job runs", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Work },
   { id: "alone", name: "Letting them run", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Alone },
+  { id: "routines", name: "Routines", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Routine },
+  { id: "marketing", name: "Marketing", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Marketing },
   { id: "pull-requests", name: `${byHand}, then ${fmt(thisYear)}`, tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Output },
   { id: "days", name: "The same days", tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Days },
   { id: "open-source", name: "Open source", tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Oss },
