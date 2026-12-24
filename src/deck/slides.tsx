@@ -759,7 +759,7 @@ function Method() {
       <At x={13.9} y={4.25} w={8.25} className="method">
         <h3>Tokens and cost</h3>
         <p>
-          Empryo has metered every call since September. Codex keeps a counter per session. Claude Code’s counter books one answer several times, so I halved its share. It has nothing for the red days below, so the real total is higher. Costs are list prices, not what I paid.
+          Empryo has metered every call since September. Codex logs every answer. Claude Code’s counter books one answer several times, so I halved its share. It has nothing for the red days below, so the real total is higher. Costs are list prices, not what I paid.
         </p>
         <h3>Agents at work</h3>
         <p>Tool calls, helpers and computer use come from Empryo’s session files, which start on 24 September.</p>

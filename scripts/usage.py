@@ -1,9 +1,11 @@
-"""Token counters: Empryo's usage log, Codex's session table, the message counts of Cursor, opencode and DevPass Code, and Claude Code's statistics.
+"""Token counters: Empryo's usage log, Codex's session files, the message counts of Cursor, opencode and DevPass Code, and Claude Code's statistics.
+
+Codex's session table is not used for tokens: a forked session starts with the total of the one it came from, so one of them counts 451 million tokens twice.
 
 Claude Code books a session on the day it began. A day is missing when its statistics have no entry for it and its transcripts are gone. Gaps shorter than a week only count when a session began in them. Some days have an entry, but fewer sessions than I began. A session counts as begun when I typed more than a command, and stayed at least five seconds for the answer."""
-import collections, datetime, glob, itertools, json, re
+import collections, datetime, glob, itertools, json, re, subprocess
 
-from common import CUTOFF, CUTOFF_MS, HOME, db, save
+from common import CUTOFF, CUTOFF_MS, CUTOFF_UTC, HOME, db, save
 
 GAP = {"tokens": 276_000_000, "from": "2026-10-08", "to": "2026-10-20", "note": "counted on 20 October 2026, before Claude Code deleted those transcripts"}
 day = datetime.date.fromisoformat
@@ -27,7 +29,17 @@ for path in sorted(glob.glob(f"{HOME}/.empryo/usage/*.jsonl")):
             c["cost"] += d.get("cost") or 0
             c["costNoCache"] += d.get("costNoCache") or 0
 
-threads, codex = db(".codex/state_5.sqlite").execute("select count(*), sum(tokens_used) from threads where created_at <= ?", (int(CUTOFF.timestamp()),)).fetchone()
+(threads,) = db(".codex/state_5.sqlite").execute("select count(*) from threads where created_at <= ?", (int(CUTOFF.timestamp()),)).fetchone()
+answers = {}
+for path in glob.glob(f"{HOME}/.codex/sessions/**/*.jsonl*", recursive=True) + glob.glob(f"{HOME}/.codex/archived_sessions/*"):
+    text = subprocess.run(["zstd", "-dc", path], capture_output=True, check=True).stdout.decode(errors="ignore") if path.endswith(".zst") else open(path, errors="ignore").read()
+    for line in text.splitlines():
+        if '"token_usage_record"' not in line:
+            continue
+        d = json.loads(line)
+        if d["type"] == "token_usage_record" and d["timestamp"][:19] <= CUTOFF_UTC[:19]:
+            answers[d["payload"]["response_id"]] = d["payload"]["usage"]["input_tokens"] + d["payload"]["usage"]["output_tokens"]
+codex = sum(answers.values())
 
 cursor = turns = 0
 for (value,) in db("Library/Application Support/Cursor/User/globalStorage/state.vscdb", "mode=ro&immutable=1").execute("select value from cursorDiskKV where key like 'bubbleId:%'"):

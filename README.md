@@ -19,7 +19,7 @@ Most of them are my own count, up to 24 December 2026, 14:28 in Sweden, the mome
 | Script | Reads | Gives |
 | --- | --- | --- |
 | `scripts/github.py` | GitHub's search and GraphQL APIs, with my login | pull requests, reviews, issues, commits per year, contributions, stars |
-| `scripts/usage.py` | Empryo's usage log, Codex's session table, the message counts of Cursor, opencode and DevPass Code, Claude Code's statistics and transcripts | tokens, cost, and the days Claude Code has no count for |
+| `scripts/usage.py` | Empryo's usage log, Codex's session files, the message counts of Cursor, opencode and DevPass Code, Claude Code's statistics and transcripts | tokens, cost, and the days Claude Code has no count for |
 | `scripts/empryo_sessions.py` | Empryo's session files | tool calls, helper agents and computer use |
 | `scripts/prompts.py` | The local history of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo | every prompt, kept on my machine |
 | `scripts/collect.py` | The files the other four wrote | `data/journey.json` and `data/oss.json`, counts and dates, never the text of a prompt |
