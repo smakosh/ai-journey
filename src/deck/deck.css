@@ -125,12 +125,13 @@ a:has(.shot) { text-decoration: none; }
 .wrong { display: grid; gap: calc(var(--u) * 30); }
 .wrong a { display: grid; grid-template-columns: calc(var(--m) * 9) 1fr; align-items: baseline; text-decoration: none; min-height: calc(var(--m) * 1.5); }
 .wrong b { font: 800 calc(var(--u) * 52) / var(--m) var(--print); color: var(--red); letter-spacing: -0.02em; }
-.wrong span { font-size: calc(var(--u) * 31); line-height: calc(var(--u) * 45); }
+.wrong span { font-size: calc(var(--u) * 31); line-height: calc(var(--u) * 45); text-wrap: pretty; }
 .wrong a:hover span { text-decoration: underline; text-decoration-color: var(--rule); }
 
 .links { display: flex; gap: calc(var(--m) * 1); font-size: calc(var(--u) * 30); }
-.method h3:not(:first-child) { margin-top: calc(var(--u) * 45); }
-.method p { font-size: calc(var(--u) * 28); line-height: calc(var(--u) * 42); text-wrap: pretty; }
+.method h3:not(:first-child) { margin-top: calc(var(--u) * 30); }
+.method p { font-size: calc(var(--u) * 25); line-height: calc(var(--u) * 33); text-wrap: pretty; }
+.lost p { margin-bottom: calc(var(--u) * 12); font-size: calc(var(--u) * 22); line-height: calc(var(--u) * 30); color: var(--soft); }
 
 .bar { position: absolute; left: calc((100vw - var(--u) * 1920) / 2); bottom: calc((100vh - var(--u) * 1080) / 2); width: calc(var(--u) * 1920); height: calc(var(--u) * 90); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--m) 0 calc(var(--m) * 5); background: none !important; pointer-events: none; }
 .bar button { pointer-events: auto; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; }
@@ -161,7 +162,7 @@ a:has(.shot) { text-decoration: none; }
 .narrow .note { font-size: calc(var(--u) * 31); line-height: 1.4; margin-top: calc(var(--u) * 8); }
 .narrow h1, .narrow h2 { font-size: calc(var(--u) * 72); line-height: 1.12; }
 .narrow h3 { font-size: calc(var(--u) * 44) !important; line-height: 1.2 !important; min-height: 0 !important; }
-.narrow .lead, .narrow .try p, .narrow .rules p, .narrow .fun p, .narrow .method p, .narrow .wrong span, .narrow .stops p, .narrow .run span:last-child { font-size: calc(var(--u) * 34); line-height: 1.45; }
+.narrow .lead, .narrow .try p, .narrow .rules p, .narrow .fun p, .narrow .method p, .narrow .lost p, .narrow .wrong span, .narrow .stops p, .narrow .run span:last-child { font-size: calc(var(--u) * 34); line-height: 1.45; }
 .narrow .source { position: static; font-size: calc(var(--u) * 27); line-height: 1.45; order: 9; }
 .narrow .row3, .narrow .row4, .narrow .made, .narrow .fun, .narrow .rules { grid-template-columns: 1fr; gap: calc(var(--u) * 42); }
 .narrow .figure b { font-size: calc(var(--u) * 62); line-height: 1.2; white-space: normal; }

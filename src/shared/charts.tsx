@@ -317,6 +317,46 @@ export function TokenField({ p, narrow }: Chart) {
   );
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const claude = journey.tokens.claudeDays;
+
+export function missingDays(short = false) {
+  const name = (m: number) => MONTHS[m - 1].slice(0, short ? 3 : undefined);
+  return claude.missing.map(([a, b], i) => {
+    const [, m1, d1] = a.split("-").map(Number);
+    const [, m2, d2] = b.split("-").map(Number);
+    if (i === 0) return `before ${d2 + 1} ${name(m2)} 2025`;
+    return m1 === m2 ? `${d1} to ${d2} ${MONTHS[m1 - 1]}` : `${d1} ${name(m1)} to ${d2} ${name(m2)}`;
+  });
+}
+
+export function ClaudeDays({ p, narrow }: Chart) {
+  const { from, kept, lost, missing } = claude;
+  const W = 26 * M;
+  const H = narrow ? 360 : 75;
+  const step = W / kept.length;
+  const max = Math.max(...kept.map((n, i) => n + lost[i]));
+  const grow = (H / max) * easeOut(p);
+  const x = (iso: string) => ((Date.parse(iso) - Date.parse(from)) / 864e5) * step;
+  const labels = missingDays(true);
+  return (
+    <svg {...box(W, H + (narrow ? 24 : 39))} role="img" aria-label={`My prompts to Claude Code per day. Its token counter has nothing for these days: ${missingDays().join(", ")}`}>
+      {kept.map((n, i) => (n + lost[i] ? <rect key={i} x={i * step} y={H - (n + lost[i]) * grow} width={step * 0.85} height={(n + lost[i]) * grow} fill={lost[i] > n ? "var(--red)" : "var(--ink)"} /> : null))}
+      <line x1={0} y1={H} x2={W} y2={H} stroke="var(--ink)" strokeWidth={narrow ? 8 : 3} />
+      {missing.map(([a, b], i) => (
+        <g key={a} fill="var(--red)">
+          <rect x={x(a)} y={H - (narrow ? 4 : 1.5)} width={x(b) + step - x(a)} height={narrow ? 24 : 9} />
+          {!narrow && (
+            <text x={x(a)} y={H + 33} fontSize={20} style={{ fill: "inherit" }}>
+              {labels[i]}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function Tally({ n, p = 1, size = 45, color = "var(--ink)" }: { n: number; p?: number; size?: number; color?: string }) {
   const shown = Math.round(n * clamp(p));
   const groups = Math.ceil(n / 5);

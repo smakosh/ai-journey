@@ -1,5 +1,5 @@
 import { type ComponentType, useEffect, useMemo, useState } from "react";
-import { AgentLabel, Calendar, Clock, CostCurve, NeuronDrawing, NeuronPlot, PromptBars, PullRequests, Tally, TokenField, Week } from "../shared/charts";
+import { AgentLabel, Calendar, ClaudeDays, Clock, CostCurve, missingDays, NeuronDrawing, NeuronPlot, PromptBars, PullRequests, Tally, TokenField, Week } from "../shared/charts";
 import { fmt, journey, line } from "../shared/data";
 import { Sketch } from "../shared/icons";
 import { Handwriting, Line } from "../shared/ink";
@@ -28,6 +28,7 @@ const thisYear = year[2026].opened;
 const oneIn = Math.round(tokens.empryo / tokens.empryoOutput);
 const reread = Math.round((oneIn * tokens.empryoCacheRead) / tokens.empryo);
 const claudeOnce = tokens.claudeCounter / 2;
+const lostShare = tokens.claudeDays.lost.reduce((a, n) => a + n, 0) / prompts.perTool["Claude Code"];
 const billions = (n: number) => (n / 1e9).toFixed(1);
 
 function Cover() {
@@ -42,7 +43,7 @@ function Cover() {
         <h1>I wrote that line in a notebook. These are the nine years after it.</h1>
       </At>
       <At x={5} y={12.5} w={20}>
-        <p className="lead">Ismail Ghallou, most people call me Smakosh. Every number in here was counted from my own logs, repositories and GitHub.</p>
+        <p className="lead">Ismail Ghallou, most people call me Smakosh. Most numbers here come from my own logs, my repositories and GitHub. The last slide names the rest.</p>
       </At>
     </>
   );
@@ -185,6 +186,9 @@ function Talk() {
         <Figure n="28 July 2017">first commit in the neuron’s repository</Figure>
         <Figure n="12 August 2017">the article, on my blog</Figure>
       </At>
+      <Source>
+        From <a href="https://smakosh.com/blog/how-I-learned-design-and-dev">How I taught myself design and development in 18 months</a>, <a href="https://github.com/smakosh/Perceptron-neural-net-from-scratch">the repository</a> and <a href="https://smakosh.com/blog/build-your-perceptron">the article</a>.
+      </Source>
     </>
   );
 }
@@ -343,7 +347,7 @@ function Homes() {
         <AgentLabel agent="opencode">opencode and DevPass Code</AgentLabel>
         <AgentLabel agent="Empryo">Empryo, which I help build</AgentLabel>
       </At>
-      <Source>Every prompt still stored on this Mac, slash commands included. The {fmt(prompts.leftOut)} that agents wrote to each other are left out.</Source>
+      <Source>Every prompt these tools still have on this Mac, slash commands included. The {fmt(prompts.leftOut)} that agents wrote to each other are left out.</Source>
     </>
   );
 }
@@ -388,7 +392,7 @@ function Hours() {
   const p = useProgress(1900, 200);
   return (
     <>
-      <Margin when="When I type">Local time, wherever I was</Margin>
+      <Margin when="When I type">Swedish time, wherever I was</Margin>
       <At x={4.5} y={1.75} w={13}>
         <Clock p={p} narrow={narrow} />
       </At>
@@ -406,12 +410,12 @@ function Hours() {
 function Tokens() {
   const { narrow } = useStage();
   const p = useProgress(2600, 200);
-  const once = Math.round((tokens.empryo + tokens.codex + tokens.cursor + claudeOnce) / 1e9);
+  const once = Math.round((tokens.empryo + tokens.codex + tokens.cursor + tokens.opencode + claudeOnce) / 1e9);
   return (
     <>
-      <Margin when="Tokens">The squares are Empryo’s own meter, {billions(tokens.empryo)} billion tokens</Margin>
+      <Margin when="Tokens">The squares, and the one in {oneIn}, are Empryo’s own meter: {billions(tokens.empryo)} billion tokens</Margin>
       <Title>
-        About {once} billion tokens. The model wrote one in {oneIn}.
+        About {once} billion tokens on record. The model wrote one in {oneIn}.
       </Title>
       <At x={5} y={5} w={12}>
         <TokenField p={p} narrow={narrow} />
@@ -428,7 +432,7 @@ function Tokens() {
         <p><b>{billions(tokens.cursor)}</b> Cursor</p>
         <p className="unit">billion tokens</p>
       </At>
-      <Source>Claude Code’s own counter adds up to {billions(tokens.claudeCounter)} billion, but it counts one answer several times. In the transcripts I still have, {Math.round(tokens.claudeOnceShare * 100)}% was real, so I halved it.</Source>
+      <Source>Claude Code’s own counter adds up to {billions(tokens.claudeCounter)} billion, but it counts one answer several times. In the transcripts I still have, {Math.round(tokens.claudeOnceShare * 100)}% was real, so I halved it. It has nothing for the days behind {Math.round(lostShare * 100)}% of my prompts to it, so the real total is higher.</Source>
     </>
   );
 }
@@ -446,7 +450,7 @@ function Work() {
   const p = useEased(2200, 250);
   return (
     <>
-      <Margin when="Now">Counted in Empryo, this year</Margin>
+      <Margin when="Now">Counted in Empryo, almost all since 24 September</Margin>
       <Title>How one job runs today</Title>
       <At x={5} y={5.75} w={26} className="stops">
         <i className="thread-line" style={{ transform: `scaleX(${p})` }} />
@@ -461,7 +465,7 @@ function Work() {
       <At x={5} y={12} w={26} className="row4">
         <Figure n={fmt(journey.sessions.toolCalls)}>tool calls</Figure>
         <Figure n={fmt(journey.sessions.helpers)}>helper agents my agents sent out</Figure>
-        <Figure n={fmt(journey.sessions.computerUse)}>calls that worked in apps on my Mac, often with a second pointer so I could keep mine</Figure>
+        <Figure n={fmt(journey.sessions.computerUse)}>times they used an app on my Mac, often with a second pointer so I could keep mine</Figure>
         <Figure n={fmt(tokens.empryoCalls)}>calls to a model</Figure>
       </At>
     </>
@@ -667,7 +671,7 @@ function Fun() {
 }
 
 const WRONG: [string, string, string][] = [
-  ["484,833 flights", "I counted them to predict an airline’s earnings. Taking them all out changed nothing.", "https://smakosh.com/blog/predicting-airline-earnings"],
+  ["484,833 flights", "I took them from EUROCONTROL to predict an airline’s earnings. Leaving them all out changed nothing.", "https://smakosh.com/blog/predicting-airline-earnings"],
   ["Three approvals", "Three reviewing agents passed a change that could freeze a server for three seconds. The fourth caught it.", "https://smakosh.com/blog/zeus-qa-feature-factory"],
   ["Eight, or seven", "I wrote that eight personas hit a bug. The records said seven.", "https://smakosh.com/blog/fifty-ai-personas-usability-test"],
   ["One word", "I told the agent my TV runs Android. It runs Tizen. Twenty minutes gone.", "https://smakosh.com/blog/replacing-samsung-tv-home-screen-with-ai"],
@@ -738,24 +742,38 @@ function Close() {
 }
 
 function Method() {
+  const { narrow } = useStage();
+  const p = useProgress(1600, 250);
   return (
     <>
-      <Margin when="Sources">Counted on 24 December 2026</Margin>
+      <Margin when="Sources">My logs and GitHub were read on 24 December 2026.</Margin>
       <Title>How this was counted</Title>
-      <At x={5} y={4.75} w={12.5} className="method">
+      <At x={5} y={4.25} w={8.25} className="method">
         <h3>GitHub</h3>
-        <p>Pull requests, reviews and issues come from the search API. Contributions and active days come from the contribution calendar, in whole days. Commits come from commit search, which only sees repositories I can still open.</p>
+        <p>Pull requests, reviews, issues and commits come from its search, which only sees repositories I can still open. Active days come from my profile’s calendar.</p>
         <h3>Prompts</h3>
         <p>
-          The history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac, until I asked for these slides. Cursor starts on 5 June 2025, so earlier use is missing. Empryo keeps a repeated prompt once. {prompts.cursorFixButton} came from Cursor’s fix button, and a few dozen in December were written for me by another assistant.
+          The history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac. Cursor starts on 5 June 2025, so earlier use is missing. Empryo keeps a repeated prompt once. {prompts.cursorFixButton} came from Cursor’s fix button, and another assistant wrote a few dozen in December.
         </p>
       </At>
-      <At x={18.5} y={4.75} w={12.5} className="method">
+      <At x={13.9} y={4.25} w={8.25} className="method">
         <h3>Tokens and cost</h3>
-        <p>Empryo meters every call. Codex keeps a counter per session. Claude Code’s counter books one answer several times, so its share is halved. It has nothing for March 2026 or before 26 December 2025. Costs are list prices, not what I paid.</p>
+        <p>
+          Empryo has metered every call since September. Codex keeps a counter per session. Claude Code’s counter books one answer several times, so I halved its share. It has nothing for the red days below, so the real total is higher. Costs are list prices, not what I paid.
+        </p>
+        <h3>Agents at work</h3>
+        <p>Tool calls, helpers and computer use come from Empryo’s session files, which start on 24 September.</p>
+      </At>
+      <At x={5} y={13.55} w={26} className="lost">
+        <p>My prompts to Claude Code, one bar a day. Red is missing from its token counter{narrow ? `: ${missingDays().join(", ")}.` : "."}</p>
+        <ClaudeDays p={p} narrow={narrow} />
+      </At>
+      <At x={22.75} y={4.25} w={8.25} className="method">
+        <h3>Other sources</h3>
+        <p>The flights come from EUROCONTROL, the visitors from PostHog until 27 September, and the routines from claude.ai. My first 18 months, AI Hashtags, LLM Gateway’s first year, the long runs and the TV are from my articles, linked on their slides.</p>
         <h3>Made by</h3>
         <p>
-          Empryo running Claude Opus 5.6, in one session, from my logs. The handwriting is mine, lifted from the photo. The counting scripts and the totals are <a href="https://github.com/smakosh/ai-journey">on GitHub</a>.
+          Empryo running Claude Opus 5.6, in one session. The handwriting is mine, lifted from the photo. The counting scripts and the totals are <a href="https://github.com/smakosh/ai-journey">on GitHub</a>.
         </p>
       </At>
     </>

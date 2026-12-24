@@ -36,6 +36,9 @@ said = {
     "goals": sum(bool(re.match(r"/goal\s", t)) and not command.fullmatch(t) for t in low),
 }
 
+days_of_claude = usage["claudeDays"]
+assert sum(days_of_claude["kept"]) + sum(days_of_claude["lost"]) == sum(p["agent"] == "Claude Code" for p in prompts)
+
 state = lambda rows: sum(p["state"] == "MERGED" for p in rows)
 repo = lambda p: p["repository"]["nameWithOwner"]
 years = {y: [p for p in prs if p["createdAt"].startswith(str(y))] for y in range(2017, 2027)}
@@ -59,7 +62,8 @@ journey = {
     "tokens": {
         "empryo": empryo["tokens"], "empryoOutput": empryo["output"], "empryoCacheRead": empryo["cacheRead"], "empryoCacheWrite": empryo["cacheWrite"], "empryoCalls": empryo["calls"],
         "empryoCost": round(empryo["cost"], 2), "empryoCostNoCache": round(empryo["costNoCache"], 2),
-        "codex": usage["codex"]["tokens"], "cursor": usage["cursor"]["tokens"], "claudeCounter": usage["claude"]["counter"], "claudeOnceShare": usage["claude"]["onceShare"],
+        "codex": usage["codex"]["tokens"], "cursor": usage["cursor"]["tokens"], "opencode": usage["opencode"]["tokens"], "claudeCounter": usage["claude"]["counter"], "claudeOnceShare": usage["claude"]["onceShare"],
+        "claudeDays": days_of_claude,
     },
     "sessions": sessions,
     "github": {
@@ -76,4 +80,4 @@ OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "journey.json").write_text(json.dumps(journey, indent=1))
 (OUT / "oss.json").write_text(json.dumps([[p["mergedAt"][:10], repo(p)] for p in oss]))
 g = journey["github"]
-print("journey:", json.dumps({**{k: v for k, v in journey["prompts"].items() if k not in ("months", "byAgent", "hours")}, **journey["tokens"], **{k: v for k, v in g.items() if k != "calendar"}}))
+print("journey:", json.dumps({**{k: v for k, v in journey["prompts"].items() if k not in ("months", "byAgent", "hours")}, **{k: v for k, v in journey["tokens"].items() if k != "claudeDays"}, **{k: v for k, v in g.items() if k != "calendar"}}))
