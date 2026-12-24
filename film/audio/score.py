@@ -284,7 +284,7 @@ note(t, "sub", 38, 1.6, 0.5, 0, 0)
 theme(at(beat(t + 0.2)), "pno", 0.2, 0, False, 0.35)
 
 n0, n1 = beat(cue("tools") - 0.7), beat(cue("wrong") - 1.25)
-stop_a, stop_b = cue("please", 8) - 0.05, cue("hour") - 0.9
+stop_a, stop_b = cue("said", 8) - 0.05, cue("hour") - 0.9
 quiet = lambda t: stop_a < t < stop_b
 for i, b in enumerate(range(n0, n1, 4)):
     r, ch = [Bm, G, D, A, Bm, Em, G, A][i % 8]
@@ -313,9 +313,8 @@ for i, b in enumerate(range(n0, n1, 4)):
             note(t0, "vln", ch[3] + 12, 3.9 * B, 0.1, 0.4, 0.4)
 for k in (cue("prompts") - 0.2, cue("job") - 0.4, cue("personas") - 0.4):
     theme(at(beat(k)), "bell", 0.12, 12, False, 0.4)
-for j in range(7):
-    hit(cue("please", 10) - 0.08 + j * 0.075, "wood", 0.3, -0.3 + j * 0.1, 0.2, fx)
-note(cue("please", 10) + 0.62, "pno", 38, 2, 0.24, 0, 0.5)
+hit(cue("said", 10) + 0.12, "wood", 0.42, 0, 0.3, fx)
+note(cue("said", 10) + 0.62, "pno", 38, 2, 0.24, 0, 0.5)
 
 w = cue("wrong")
 hit(cue("wrong", 4), "big", 0.4)
@@ -399,7 +398,7 @@ note(land, "bell", 86, 3, 0.09, 0.2, 0.6)
 note(land, "vc", 38, 5.5, 0.17, -0.2, 0.5)
 note(land + 0.1, "vln", 74, 5.2, 0.1, 0.3, 0.5)
 
-moves = [cue("stars") - 1.45, cue("neuron") - 1.25, cue("stage") - 1.2, cue("app") - 1.15, cue("gap") - 1.45, cue("again") - 1.4, cue("prompts") - 1.0, cue("please") - 1.45, cue("hour") - 1.2, cue("job") - 1.25, cue("factory") - 1.2, cue("personas") - 1.05, cue("best") - 1.35, cue("days") - 1.35]
+moves = [cue("stars") - 1.45, cue("neuron") - 1.25, cue("stage") - 1.2, cue("app") - 1.15, cue("gap") - 1.45, cue("again") - 1.4, cue("prompts") - 1.0, cue("said") - 1.45, cue("hour") - 1.2, cue("job") - 1.25, cue("factory") - 1.2, cue("personas") - 1.05, cue("best") - 1.35, cue("days") - 1.35]
 for i, m in enumerate(moves):
     whoosh(m + 0.02, 1.15, 0.13, 1 if i % 2 else -1)
     hit(m + 1.15, "tok", 0.2, 0.0, 0.2, fx)
@@ -416,7 +415,7 @@ for w_, text, d in ((4, 47, 0.8), (6, 63, 0.9), (9, 2, 0.2), (11, 5, 0.35)):
 for j in range(14):
     hit(cue("job", 1) + 0.1 + 0.6 * j / 14, "key", 0.12, -0.5, 0.05, fx)
 for j in range(36):
-    hit(cue("please", 2) + 1.5 * j / 36, "pen", rnd.uniform(0.05, 0.09), -0.6 + 1.2 * j / 36, 0.05, fx)
+    hit(cue("said", 5) - 0.1 + 1.25 * j / 36, "pen", rnd.uniform(0.05, 0.09), -0.6 + 1.2 * j / 36, 0.05, fx)
 for j, h in enumerate(json.loads((here.parent.parent / "data" / "factory.json").read_text())):
     a = cue("factory", 4)
     d = cue("factory", 11) - a + 0.9

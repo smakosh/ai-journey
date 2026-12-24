@@ -14,14 +14,22 @@ Blue is me, by hand. Yellow is with AI. Red is what went wrong. The handwriting 
 
 ## Where the numbers come from
 
-| Data | Source |
-| --- | --- |
-| Pull requests, reviews, issues, commits, contributions | GitHub search and GraphQL APIs |
-| Prompts | Local history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac |
-| Tokens and cost | Empryo's usage log, Codex's session counters, Claude Code's statistics (halved, because it counts one answer several times) |
-| Flowers | The training file from [my 2017 perceptron](https://github.com/smakosh/Perceptron-neural-net-from-scratch) |
+Everything is counted up to 24 December 2026, 14:28 in Sweden, the moment I asked for these slides. GitHub's contribution calendar only has whole days, so that one stops on 23 December.
 
-Counted on 24 December 2026. `data/` holds totals only. The prompts themselves stay on my machine. The scripts that count are in `scripts/`.
+| Script | Reads | Gives |
+| --- | --- | --- |
+| `scripts/github.py` | GitHub's search and GraphQL APIs, with my login | pull requests, reviews, issues, commits per year, contributions, stars |
+| `scripts/usage.py` | Empryo's usage log, Codex's session table, Cursor's message counts, Claude Code's statistics and transcripts | tokens and cost |
+| `scripts/empryo_sessions.py` | Empryo's session files | tool calls and helper agents |
+| `scripts/prompts.py` | The local history of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo | every prompt, kept on my machine |
+| `scripts/collect.py` | The files the other four wrote | `data/journey.json` and `data/oss.json`, totals only |
+
+`scripts/count.sh` runs all five. They read my files and my GitHub login, so you can check how I counted, but a run on your machine counts you. Four things to know:
+
+- Claude Code's counter books one answer several times. In the transcripts I still have, 46% of it was real, so the slides use half. The days from 8 to 20 October were counted before Claude Code deleted them, and that one number is written into `usage.py`. 21 to 28 October, March 2026 and everything before 26 December 2025 are missing.
+- Empryo keeps a repeated prompt once, so its prompt count is a floor.
+- 27 prompts came from Cursor's fix button, and a few dozen in December were written for me by another assistant. They are in the total. "wtf" and "thanks" leave out quotes and pasted text.
+- Figures from my own articles (LLM Gateway's first year, the 42-hour run, the 50 personas, the airline forecast, the TV) are linked on their slides. The flowers are the training file of [my 2017 perceptron](https://github.com/smakosh/Perceptron-neural-net-from-scratch).
 
 ## Run it
 

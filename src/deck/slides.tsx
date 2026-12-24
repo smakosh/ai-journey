@@ -16,7 +16,18 @@ const CODE = [9, 10];
 const APPS = [11, 12, 13, 14];
 const AI = [15, 16, 17];
 const g = journey.github;
-const said = journey.prompts.said;
+const prompts = journey.prompts;
+const said = prompts.said;
+const tokens = journey.tokens;
+const year = g.prYear as Record<string, { opened: number; merged: number }>;
+const active = g.activeDays as Record<string, number>;
+const commits = g.commits as Record<string, number>;
+const byHand = Math.max(...Object.entries(year).filter(([y]) => Number(y) < 2025).map(([, v]) => v.opened));
+const thisYear = year[2026].opened;
+const oneIn = Math.round(tokens.empryo / tokens.empryoOutput);
+const reread = Math.round((oneIn * tokens.empryoCacheRead) / tokens.empryo);
+const claudeOnce = tokens.claudeCounter / 2;
+const billions = (n: number) => (n / 1e9).toFixed(1);
 
 function Cover() {
   const p = useProgress(4600, 300);
@@ -213,7 +224,7 @@ function Gap() {
         <Calendar p={p} from={2020} to={2024} narrow={narrow} />
       </At>
       <At x={5} y={11.25} w={26} className="row3">
-        <Figure n="45">public repositories of my own from those years. Not one is about AI.</Figure>
+        <Figure n={g.own.from2020to2024}>public repositories of my own from those years. Not one is about AI.</Figure>
         <Figure n="Next.js, React, web3">storefronts, design systems, wallets and a guide to rolling your own auth</Figure>
         <Figure n="11 Jan 2023">I star nanoGPT, still watching from the side</Figure>
       </At>
@@ -252,7 +263,6 @@ function Tries() {
 }
 
 function Gateway() {
-  const mine = 953;
   return (
     <>
       <Margin when="Since Apr 2025">Two founders, no funding when we started</Margin>
@@ -268,8 +278,8 @@ function Gateway() {
         <p className="lead">One open-source API in front of more than 300 models. Luca leads the gateway. I look after the apps, the billing and finding customers.</p>
       </At>
       <At x={5} y={11.75} w={26} className="row4">
-        <Figure n={fmt(mine)}>pull requests from me, 883 merged</Figure>
-        <Figure n="1,794">GitHub stars</Figure>
+        <Figure n={fmt(g.gateway.opened)}>pull requests from me, {fmt(g.gateway.merged)} merged</Figure>
+        <Figure n={fmt(g.gateway.stars)}>GitHub stars</Figure>
         <Figure n="214 billion">tokens routed for customers in the first year</Figure>
         <Figure n="$470,000">in revenue that first year</Figure>
       </At>
@@ -321,7 +331,7 @@ function Homes() {
   return (
     <>
       <Margin when="Nineteen months">One square up is 100 prompts.</Margin>
-      <Title y={2.75}>10,858 prompts, and I changed tools three times</Title>
+      <Title y={2.75}>{fmt(prompts.total)} prompts, and I changed tools three times</Title>
       <At x={5} y={3.75} w={24.4}>
         <PromptBars p={p} narrow={narrow} />
       </At>
@@ -332,7 +342,7 @@ function Homes() {
         <AgentLabel agent="opencode">opencode and DevPass Code</AgentLabel>
         <AgentLabel agent="Empryo">Empryo, which I help build</AgentLabel>
       </At>
-      <Source>Every prompt still stored on this Mac, slash commands included. Prompts that agents wrote to each other are left out.</Source>
+      <Source>Every prompt still stored on this Mac, slash commands included. The {fmt(prompts.leftOut)} that agents wrote to each other are left out.</Source>
     </>
   );
 }
@@ -340,31 +350,34 @@ function Homes() {
 function Words() {
   const p = useProgress(2600, 300);
   const rows: [string, number, string?][] = [
-    ["please", said.please],
     ["wtf", said.wtf, "var(--red)"],
-    ["pushed?", said.pushed],
+    ["pushed?", said["pushed?"]],
+    ["did u push?", said["did u push?"]],
     ["thanks", said.thanks],
   ];
   return (
     <>
-      <Margin when="What I type">Half of my prompts are ten words or shorter.</Margin>
-      <Title>I said please 118 times, and thanks 7</Title>
+      <Margin when="What I type">Commands aside, about half of my prompts are ten words or shorter.</Margin>
+      <Title>
+        I typed wtf {said.wtf} times, and thanks once
+      </Title>
       <At x={5} y={5} w={26} className="tallies">
         {rows.map(([w, n, c]) => (
           <div key={w}>
             <b className="typed">{w}</b>
             <span>
-              <Tally n={n} p={p * (118 / n)} color={c} />
+              <Tally n={n} p={p * (said.wtf / n)} color={c} />
             </span>
             <b className="n">{n}</b>
           </div>
         ))}
       </At>
-      <At x={5} y={13} w={26} className="row3">
-        <Figure n={fmt(said.goal)}>times I typed /goal and let the agent loop until a reviewer passed it</Figure>
-        <Figure n={fmt(said.exit)}>times I typed exit</Figure>
-        <Figure n="74 days">in a row with a prompt, 20 August to 1 November 2026</Figure>
+      <At x={5} y={12.75} w={26} className="row3">
+        <Figure n={fmt(said.goals)}>goals set with /goal, so the agent keeps working instead of stopping early</Figure>
+        <Figure n={fmt(said.exit)}>times I typed exit or /exit</Figure>
+        <Figure n={`${prompts.streak.days} days`}>in a row with a prompt, 20 August to 1 November 2026</Figure>
       </At>
+      <Source>Prompts containing wtf, prompts that say exactly “pushed?” or “did u push?”, and prompts that open with thanks. Quotes and pasted text don’t count.</Source>
     </>
   );
 }
@@ -384,7 +397,7 @@ function Hours() {
       <At x={19} y={6.25} w={11}>
         <Week p={p} narrow={narrow} />
       </At>
-      <Source>All 10,858 prompts, June 2025 to December 2026.</Source>
+      <Source>All {fmt(prompts.total)} prompts, June 2025 to December 2026.</Source>
     </>
   );
 }
@@ -392,33 +405,35 @@ function Hours() {
 function Tokens() {
   const { narrow } = useStage();
   const p = useProgress(2600, 200);
-  const once = 50;
+  const once = Math.round((tokens.empryo + tokens.codex + tokens.cursor + claudeOnce) / 1e9);
   return (
     <>
-      <Margin when="Tokens">Empryo’s own meter, 28.0 billion tokens</Margin>
-      <Title>About {once} billion tokens. The model wrote one in 313.</Title>
+      <Margin when="Tokens">The squares are Empryo’s own meter, {billions(tokens.empryo)} billion tokens</Margin>
+      <Title>
+        About {once} billion tokens. The model wrote one in {oneIn}.
+      </Title>
       <At x={5} y={5} w={12}>
         <TokenField p={p} narrow={narrow} />
       </At>
       <At x={19} y={5} w={12} className="stack">
-        <Figure n="305 in 313">are the same context, read again from cache</Figure>
-        <Figure n="$17,193">is what Empryo’s share would cost at API prices. I pay for subscriptions instead.</Figure>
-        <Figure n="$204,577">is the same work without prompt caching</Figure>
+        <Figure n={`${reread} in ${oneIn}`}>are the same context, read again from cache</Figure>
+        <Figure n={`$${fmt(tokens.empryoCost)}`}>is what Empryo’s share would cost at API prices. Most of it ran on subscriptions.</Figure>
+        <Figure n={`$${fmt(tokens.empryoCostNoCache)}`}>is the same work without prompt caching</Figure>
       </At>
       <At x={5} y={13} w={26} className="split">
-        <p><b>28.0</b> Empryo</p>
-        <p><b>≈17</b> Claude Code</p>
-        <p><b>4.9</b> Codex</p>
-        <p><b>0.1</b> Cursor</p>
+        <p><b>{billions(tokens.empryo)}</b> Empryo</p>
+        <p><b>≈{Math.round(claudeOnce / 1e9)}</b> Claude Code</p>
+        <p><b>{billions(tokens.codex)}</b> Codex</p>
+        <p><b>{billions(tokens.cursor)}</b> Cursor</p>
         <p className="unit">billion tokens</p>
       </At>
-      <Source>Claude Code’s own counter adds up to 34.8 billion, but it counts one answer several times. Where I could check, about half was real, so I halved it.</Source>
+      <Source>Claude Code’s own counter adds up to {billions(tokens.claudeCounter)} billion, but it counts one answer several times. In the transcripts I still have, {Math.round(tokens.claudeOnceShare * 100)}% was real, so I halved it.</Source>
     </>
   );
 }
 
 const STOPS: [string, string][] = [
-  ["I ask", "Half the time in ten words or fewer"],
+  ["I ask", "About half the time in ten words or fewer"],
   ["It reads", "One rules file, 92 skills and its own notes from last time"],
   ["It builds", "In its own copy of the project, next to other agents"],
   ["Another one reviews", "An agent that never saw the work reads every change"],
@@ -430,7 +445,7 @@ function Work() {
   const p = useEased(2200, 250);
   return (
     <>
-      <Margin when="Now">Since September, in Empryo</Margin>
+      <Margin when="Now">Counted in Empryo, this year</Margin>
       <Title>How one job runs today</Title>
       <At x={5} y={5.75} w={26} className="stops">
         <i className="thread-line" style={{ transform: `scaleX(${p})` }} />
@@ -443,10 +458,10 @@ function Work() {
         ))}
       </At>
       <At x={5} y={12} w={26} className="row4">
-        <Figure n="49,738">tool calls</Figure>
-        <Figure n="1,298">agents sent out by other agents</Figure>
-        <Figure n="1,971">times one used my Mac with its own pointer, so I could keep mine</Figure>
-        <Figure n="99,725">calls to a model</Figure>
+        <Figure n={fmt(journey.sessions.toolCalls)}>tool calls</Figure>
+        <Figure n={fmt(journey.sessions.helpers)}>helper agents my agents sent out</Figure>
+        <Figure n={fmt(journey.sessions.computerUse)}>calls that worked in apps on my Mac, often with a second pointer so I could keep mine</Figure>
+        <Figure n={fmt(tokens.empryoCalls)}>calls to a model</Figure>
       </At>
     </>
   );
@@ -468,7 +483,7 @@ function Alone() {
         <a href="https://smakosh.com/blog/fifty-ai-personas-usability-test">
           <Shot src="personas" alt="Slides about fifty AI personas testing Lounge" />
           <b>12 minutes</b>
-          <span>Fifty AI personas used my product at once and found a billing bug I had never seen. $27.48.</span>
+          <span>Fifty AI personas went through my product and found a billing bug I had never seen. $27.48.</span>
         </a>
       </At>
       <At x={22.75} y={4.5} w={8.25} className="run">
@@ -488,9 +503,13 @@ function Output() {
   return (
     <>
       <Margin when="2017 to 2026">One small square is one pull request.</Margin>
-      <Title>My best year by hand was 113 pull requests. This year: 1,220.</Title>
+      <Title>
+        My best year by hand was {byHand} pull requests. This year: {fmt(thisYear)}.
+      </Title>
       <At x={5} y={6} w={14}>
-        <p className="lead">I opened 1,905 in ten years, in 150 repositories, and 1,767 were merged. The yellow years are the ones with coding agents.</p>
+        <p className="lead">
+          I opened {fmt(g.prs)} in ten years, in {g.repos} repositories, and {fmt(g.merged)} were merged. The yellow years are the ones with coding agents.
+        </p>
       </At>
       <At x={5} y={4.5} w={26}>
         <PullRequests p={p} narrow={narrow} />
@@ -504,13 +523,13 @@ function Days() {
   const p = useProgress(2800, 200);
   return (
     <>
-      <Margin when="Ten years">16,467 contributions</Margin>
+      <Margin when="Ten years">{fmt(g.contributions)} contributions</Margin>
       <Title>I work about as many days as I did in 2018</Title>
       <At x={5} y={4.5} w={26}>
         <Calendar p={p} narrow={narrow} />
       </At>
       <Source>
-        Days with a contribution. 2018 had 996 commits on 333 days, 2026 has 3,984 on 343 so far. More commits is not the same as better work.
+        Days with a contribution, until 23 December 2026. 2018 had {fmt(commits[2018])} commits on {active[2018]} days, 2026 has {fmt(commits[2026])} on {active[2026]} so far. More commits is not the same as better work.
       </Source>
     </>
   );
@@ -522,14 +541,16 @@ function Oss() {
   return (
     <>
       <Margin when="Open source">One dot is one merge.</Margin>
-      <Title>126 merges into 44 projects that aren’t mine</Title>
+      <Title>
+        {g.oss.merged} merges into {g.oss.repos} projects that aren’t mine
+      </Title>
       <At x={5} y={4.5} w={26}>
         <Merges p={p} narrow={narrow} />
       </At>
       <At x={5} y={14} w={26} className="row3 tight">
-        <Figure n="395">pull requests by other people that I reviewed</Figure>
-        <Figure n="172">issues I opened</Figure>
-        <Figure n="2,685">stars on 113 public repositories of my own</Figure>
+        <Figure n={fmt(g.reviewed)}>pull requests by other people that I reviewed</Figure>
+        <Figure n={fmt(g.issues)}>issues I opened</Figure>
+        <Figure n={fmt(g.own.stars)}>stars on {g.own.repos} public repositories of my own</Figure>
       </At>
     </>
   );
@@ -669,16 +690,18 @@ function Method() {
       <Title>How this was counted</Title>
       <At x={5} y={4.75} w={12.5} className="method">
         <h3>GitHub</h3>
-        <p>Pull requests, reviews and issues come from the search API. Contributions and active days come from the contribution calendar. Commits come from commit search, which only sees repositories I can still open.</p>
+        <p>Pull requests, reviews and issues come from the search API. Contributions and active days come from the contribution calendar, in whole days. Commits come from commit search, which only sees repositories I can still open.</p>
         <h3>Prompts</h3>
-        <p>The history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac. Cursor starts on 5 June 2025, so earlier use is missing. 1,848 prompts that agents wrote to each other are not counted as mine.</p>
+        <p>
+          The history files of Cursor, Claude Code, Codex, opencode, DevPass Code and Empryo on one Mac, until I asked for these slides. Cursor starts on 5 June 2025, so earlier use is missing. Empryo keeps a repeated prompt once. {prompts.cursorFixButton} came from Cursor’s fix button, and a few dozen in December were written for me by another assistant.
+        </p>
       </At>
       <At x={18.5} y={4.75} w={12.5} className="method">
         <h3>Tokens and cost</h3>
         <p>Empryo meters every call. Codex keeps a counter per session. Claude Code’s counter books one answer several times, so its share is halved. It has nothing for March 2026 or before 26 December 2025. Costs are list prices, not what I paid.</p>
         <h3>Made by</h3>
         <p>
-          Empryo running Claude Opus 5.6, in one session, from my logs. The handwriting is mine, lifted from the photo. The scripts and data are <a href="https://github.com/smakosh/ai-journey">on GitHub</a>.
+          Empryo running Claude Opus 5.6, in one session, from my logs. The handwriting is mine, lifted from the photo. The counting scripts and the totals are <a href="https://github.com/smakosh/ai-journey">on GitHub</a>.
         </p>
       </At>
     </>
@@ -696,13 +719,13 @@ export const SLIDES: Slide[] = [
   { id: "tries", name: "Three tries in nine weeks", tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Tries },
   { id: "gateway", name: "LLM Gateway", tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Gateway },
   { id: "first-words", name: "First words", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: First },
-  { id: "tools", name: "10,858 prompts", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Homes },
+  { id: "tools", name: `${fmt(prompts.total)} prompts`, tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Homes },
   { id: "words", name: "What I type", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Words },
   { id: "hours", name: "When I type", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Hours },
-  { id: "tokens", name: "50 billion tokens", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Tokens },
+  { id: "tokens", name: "About 50 billion tokens", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Tokens },
   { id: "work", name: "How one job runs", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Work },
   { id: "alone", name: "Letting them run", tone: "carbon", lit: ALL.slice(0, 15), marked: AI, Body: Alone },
-  { id: "pull-requests", name: "113, then 1,220", tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Output },
+  { id: "pull-requests", name: `${byHand}, then ${fmt(thisYear)}`, tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Output },
   { id: "days", name: "The same days", tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Days },
   { id: "open-source", name: "Open source", tone: "paper", lit: ALL.slice(0, 15), marked: AI, Body: Oss },
   { id: "apps", name: "Web and mobile apps", tone: "paper", lit: ALL.slice(0, 11), marked: APPS, Body: Made },

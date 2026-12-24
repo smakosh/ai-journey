@@ -4,7 +4,7 @@ import { clamp, easeInOut, easeOut } from "../src/shared/data";
 import { Sketch } from "../src/shared/icons";
 import { Merges } from "../src/shared/oss";
 import { Blob, camera, follow, type Hop, Put, quint, ramp, Region, Say, Sheet, type Shot, useT } from "./kit";
-import { Again, App, Days, Factory, Gap, Hour, Job, JOB, nib, Neuron, Opening, Personas, Please, Prompts, Stage, Stars, STOP, Tools, Tower, TRIES, UNKNOWN_AT, Wrong } from "./scenes";
+import { Again, App, Days, Factory, Gap, Hour, Job, JOB, nib, Neuron, Opening, Personas, Said, Prompts, Stage, Stars, STOP, Tools, Tower, TRIES, UNKNOWN_AT, Wrong } from "./scenes";
 import { BEAT, cue, DURATION, end } from "./timing";
 
 const C = (cx: number, cy: number) => ({ x: cx * 1920 + 960, y: cy * 1080 + 540 });
@@ -27,7 +27,7 @@ export const PAPER: Shot[] = [
 export const CARBON: Shot[] = [
   { at: -1, d: 0.1, ...C(0, 0), s: 1 },
   { at: cue("prompts") - 1.0, d: 0.95, ...C(1, 0), s: 1 },
-  { at: cue("please") - 1.45, d: 1.2, ...C(2, 0), s: 1 },
+  { at: cue("said") - 1.45, d: 1.2, ...C(2, 0), s: 1 },
   { at: cue("hour") - 1.2, d: 1.1, ...C(2, 1), s: 1 },
   { at: cue("job") - 1.25, d: 1.15, ...C(1, 1), s: 1 },
   { at: cue("factory") - 1.2, d: 1.1, ...C(0, 1), s: 1 },
@@ -66,7 +66,7 @@ const HOPS_CARBON: Hop[] = [
   { at: cue("tools", 9) - 0.2, d: 0.4, ...at(0, 0, 240, 597), r: 17 },
   { at: cue("tools", 11) - 0.2, d: 0.4, ...at(0, 0, 240, 822), r: 17 },
   { at: cue("prompts") - 0.95, d: 1.0, ...at(1, 0, 240, 165), r: 17, hop: 90 },
-  { at: cue("please") - 1.4, d: 1.25, ...at(2, 0, 240, 165), r: 17, hop: 90 },
+  { at: cue("said") - 1.4, d: 1.25, ...at(2, 0, 240, 165), r: 17, hop: 90 },
   { at: cue("hour") - 1.15, d: 1.1, ...at(2, 1, 682, 540), r: 34 },
   { at: cue("job") - 1.2, d: 1.2, ...at(1, 1, JOB.x[0], JOB.y), r: 24, hop: 90 },
   { at: JOB.at[1] - 0.25, d: 0.5, ...at(1, 1, JOB.x[1], JOB.y), r: 24 },
@@ -110,8 +110,8 @@ function Night() {
   return (
     <Sheet cam={cam} tone="carbon">
       {t < cue("prompts") && <Region x={0} y={0}><Tools /></Region>}
-      {see(t, cue("prompts") - 1.2, cue("please")) && <Region x={1920} y={0}><Prompts /></Region>}
-      {see(t, cue("please") - 1.6, cue("hour") + 0.1) && <Region x={3840} y={0}><Please /></Region>}
+      {see(t, cue("prompts") - 1.2, cue("said")) && <Region x={1920} y={0}><Prompts /></Region>}
+      {see(t, cue("said") - 1.6, cue("hour") + 0.1) && <Region x={3840} y={0}><Said /></Region>}
       {see(t, cue("hour") - 1.4, cue("job") + 0.1) && <Region x={3840} y={1080}><Hour /></Region>}
       {see(t, cue("job") - 1.4, cue("factory") + 0.1) && <Region x={1920} y={1080}><Job /></Region>}
       {see(t, cue("factory") - 1.4, cue("personas") + 0.1) && <Region x={0} y={1080}><Factory /></Region>}

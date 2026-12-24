@@ -283,23 +283,23 @@ export function Prompts() {
   );
 }
 
-export function Please() {
+export function Said() {
   const t = useT();
-  const a = ramp(t, cue("please", 2), 1.5, (v) => v);
-  const b = clamp((t - cue("please", 10) + 0.1) / 0.55);
+  const { wtf, thanks } = journey.prompts.said;
+  const a = ramp(t, cue("said", 5) - 0.1, 1.25, (v) => v);
   return (
     <>
       <Put x={300} y={105}>
-        <Say size={104} parts={[["I said please", cue("please")], "br", [`${Math.max(1, Math.round(118 * a))} times.`, cue("please", 3)]]} />
+        <Say size={104} parts={[["I typed wtf", cue("said")], "br", [`${Math.max(1, Math.round(wtf * a))} times.`, cue("said", 5)]]} />
       </Put>
       <Put x={300} y={375} w={1440}>
-        <Tally n={118} p={a} size={54} />
+        <Tally n={wtf} p={a} size={66} color="var(--red)" />
       </Put>
       <Put x={300} y={615}>
-        <Say size={104} parts={[["And thanks...", cue("please", 8)], ["seven.", cue("please", 10), true]]} />
+        <Say size={104} parts={[["And thanks...", cue("said", 8)], ["once.", cue("said", 10), true]]} />
       </Put>
       <Put x={300} y={780}>
-        <Tally n={7} p={b} size={54} />
+        <Tally n={thanks} p={t > cue("said", 10) ? 1 : 0} size={66} />
       </Put>
     </>
   );

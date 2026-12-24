@@ -1,48 +1,45 @@
-import collections, glob, json, os, sqlite3
+"""Tool calls and helper agents, from the session files Empryo keeps in each repository."""
+import collections, glob, json, os
 
-HOME = os.path.expanduser("~")
-dirs = set()
-c = sqlite3.connect(f"file:{HOME}/.empryo/threads.db?mode=ro", uri=True)
-for (d,) in c.execute("select session_dir from threads"):
-    dirs.add(d)
-for root in {r for (r,) in c.execute("select path from checkouts")} | {f"{HOME}/Desktop", f"{HOME}/Desktop/work"}:
+from common import CUTOFF_MS, HOME, db, save
+
+threads = db(".empryo/threads.db")
+dirs = {d for (d,) in threads.execute("select session_dir from threads")}
+for root in {r for (r,) in threads.execute("select path from checkouts")} | {f"{HOME}/Desktop", f"{HOME}/Desktop/work"}:
     dirs |= set(glob.glob(f"{root}/.empryo/sessions/*"))
-tools, skills, inner, spawned, sessions, turns = collections.Counter(), collections.Counter(), collections.Counter(), 0, 0, 0
-models = collections.Counter()
-seen = set()
+
+tools, inner, seen = collections.Counter(), collections.Counter(), set()
+helpers = sessions = 0
 for d in sorted(dirs):
-    p = os.path.join(d, "session.jsonl")
-    if not os.path.exists(p):
+    path = os.path.join(d, "session.jsonl")
+    if not os.path.exists(path):
         continue
     sessions += 1
-    for line in open(p, errors="ignore"):
-        if '"k":"tool-start"' in line[:60]:
-            try:
-                e = json.loads(line)
-            except ValueError:
-                continue
-            if e.get("toolCallId") in seen:
-                continue
-            seen.add(e.get("toolCallId"))
-            n, a = e.get("name"), e.get("args") or {}
-            tools[n] += 1
-            if n == "run_tool":
-                n = a.get("name")
-                inner[n] += 1
-                a = a.get("args") or {}
-            if n in ("dispatch", "background_dispatch"):
-                t = a.get("tasks")
-                if isinstance(t, str):
-                    try:
-                        t = json.loads(t)
-                    except ValueError:
-                        t = [1]
-                spawned += len(t or [1])
-            if n == "skills" and a.get("action") == "load":
-                skills[a.get("name")] += 1
-        elif '"k":"user"' in line[:60]:
-            turns += 1
-print("sessions", sessions, "turns", turns, "tool calls", sum(tools.values()), "sub-agents", spawned)
-print(tools.most_common(40))
-print(inner.most_common(25))
-print("skill loads", sum(skills.values()), skills.most_common(25))
+    for line in open(path, errors="ignore"):
+        if '"k":"tool-start"' not in line[:60]:
+            continue
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if e.get("toolCallId") in seen or (e.get("ts") or 0) > CUTOFF_MS:
+            continue
+        seen.add(e.get("toolCallId"))
+        name, args = e.get("name"), e.get("args") or {}
+        tools[name] += 1
+        if name == "run_tool":
+            name = args.get("name") or ""
+            inner[name] += 1
+            args = args.get("args") or {}
+        if name in ("dispatch", "background_dispatch"):
+            tasks = args.get("tasks")
+            if isinstance(tasks, str):
+                try:
+                    tasks = json.loads(tasks)
+                except ValueError:
+                    tasks = [tasks]
+            helpers += len(tasks or [1])
+
+out = {"sessions": sessions, "toolCalls": sum(tools.values()), "helpers": helpers, "computerUse": sum(n for k, n in inner.items() if k.startswith("computer"))}
+save("sessions.json", out)
+print("sessions:", out)

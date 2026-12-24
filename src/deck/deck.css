@@ -84,7 +84,7 @@ a:has(.shot) { text-decoration: none; }
 .agent-label { display: flex; align-items: center; gap: calc(var(--u) * 15); font-size: calc(var(--u) * 26); line-height: calc(var(--u) * 39); }
 .agent-label i { width: calc(var(--u) * 45); height: calc(var(--u) * 24); border: calc(var(--u) * 2.5) solid var(--ink); }
 
-.tallies > div { display: grid; grid-template-columns: calc(var(--m) * 4) 1fr calc(var(--m) * 3); align-items: center; min-height: calc(var(--m) * 1.75); }
+.tallies > div { display: grid; grid-template-columns: calc(var(--m) * 5.5) 1fr calc(var(--m) * 3); align-items: center; min-height: calc(var(--m) * 1.75); }
 .tallies .typed { font: 500 calc(var(--u) * 40) / 1 var(--typed); }
 .tallies .n { font: 800 calc(var(--u) * 60) / 1 var(--print); text-align: right; }
 .tally { display: inline-flex; flex-wrap: wrap; gap: calc(var(--u) * 2); }

@@ -4,7 +4,7 @@ here = pathlib.Path(__file__).parent
 BEAT = 60 / 96
 words = json.loads((here / "words.json").read_text())
 script = json.loads((here / "script.json").read_text())
-GAP = {"wrote": 1.25, "line": 0.9, "stars": 3.6, "neuron": 1.6, "stage": 1.6, "app": 1.3, "gap": 1.9, "again": 2.2, "stuck": 0.5, "tools": 2.6, "prompts": 0.9, "please": 2.0, "hour": 1.5, "job": 1.5, "factory": 1.5, "personas": 1.2, "wrong": 1.6, "best": 2.2, "now": 0.9, "days": 2.6, "made": 1.5, "still": 5.0, "wish": 1.3}
+GAP = {"wrote": 1.25, "line": 0.9, "stars": 3.6, "neuron": 1.6, "stage": 1.6, "app": 1.3, "gap": 1.9, "again": 2.2, "stuck": 0.5, "tools": 2.6, "prompts": 0.9, "said": 2.0, "hour": 1.5, "job": 1.5, "factory": 1.5, "personas": 1.2, "wrong": 1.6, "best": 2.2, "now": 0.9, "days": 2.6, "made": 1.5, "still": 5.0, "wish": 1.3}
 t, lines = 0.0, {}
 for l in script:
     k = l["id"]
