@@ -125,7 +125,7 @@ type Cut = { beats: number; shot?: string; name?: string; what?: string; icon?: 
 export const CUTS: Cut[] = [
   { beats: 1, shot: "llmgateway", name: "LLM Gateway" },
   { beats: 1, shot: "devpass", name: "DevPass" },
-  { beats: 1, shot: "lounge", name: "Lounge" },
+  { beats: 1, shot: "lounge-web", name: "Lounge" },
   { beats: 1, shot: "zeus", name: "ZeusQA" },
   { beats: 2, icon: "tv", name: "A home screen for my TV", tone: "carbon" },
   { beats: 1, icon: "noise", name: "The neighbour’s bass, measured", tone: "carbon" },

@@ -320,13 +320,13 @@ w = cue("wrong")
 hit(cue("wrong", 4), "big", 0.4)
 chord(cue("wrong", 4), "pno", [35, 41, 47], 2.4, 0.26, 0.5, 0.004)
 chord(cue("wrong", 7), "pno", [34, 40, 46], 2.0, 0.2, 0.5, 0.004)
-for i in range(int((cue("wrong", 19) - cue("wrong", 8)) / (B / 2))):
+for i in range(int((cue("wrong", 21) - cue("wrong", 8)) / (B / 2))):
     t = cue("wrong", 8) + i * B / 2
     note(t, "vs", [59, 62, 58, 61][i % 4], 0.2, 0.13, 0.25, 0.25)
     if i % 2 == 0:
         note(t, "cs", [35, 34][i // 4 % 2] + 12, 0.24, 0.17, -0.25, 0.2)
-note(cue("wrong", 25) + 0.1, "mar", 50, 0.6, 0.3, 0, 0.35)
-note(cue("wrong", 25) + 0.42, "mar", 45, 0.8, 0.26, 0, 0.35)
+note(cue("wrong", 27) + 0.1, "mar", 50, 0.6, 0.3, 0, 0.35)
+note(cue("wrong", 27) + 0.42, "mar", 45, 0.8, 0.26, 0, 0.35)
 
 p0, peak = beat(cue("best") - 0.3), cue("now", 2) + 1.95
 for i, b in enumerate(range(p0, beat(peak) - 1, 2)):
@@ -409,7 +409,7 @@ for m in (cue("tools") - 1.45, cue("wrong") - 1.25):
     put(fx, m, norm(filt(rng.standard_normal(n), [700, 6000], "bandpass")) * np.sin(PI * u) ** 1.4 * (0.6 + 0.4 * np.sin(2 * PI * 23 * u) ** 2), 0.16, 0, 0.12)
     hit(m + 0.74, "big", 0.3, 0, 0.2, fx)
 
-for w_, text, d in ((4, 47, 0.8), (6, 63, 0.9), (9, 2, 0.2), (11, 5, 0.35)):
+for w_, text, d in ((4, 47, 0.8), (6, 56, 0.9), (9, 2, 0.2), (11, 5, 0.35)):
     for j in range(min(text, 24) if text > 5 else text):
         hit(cue("tools", w_) + 0.2 + d * j / max(1, min(text, 24) if text > 5 else text), "key", rnd.uniform(0.1, 0.17), rnd.uniform(-0.3, 0.3), 0.05, fx)
 for j in range(14):
@@ -425,7 +425,7 @@ for j, h in enumerate(json.loads((here.parent.parent / "data" / "factory.json").
 hit(cue("personas", 9), "wood", 0.35, 0.4, 0.4, fx)
 n = int(0.7 * R)
 u = np.arange(n) / n
-put(fx, cue("wrong", 20), norm(filt(rng.standard_normal(n), [1500, 6500], "bandpass")) * np.sin(PI * u) ** 0.6, 0.12, 0, 0.1)
+put(fx, cue("wrong", 22), norm(filt(rng.standard_normal(n), [1500, 6500], "bandpass")) * np.sin(PI * u) ** 0.6, 0.12, 0, 0.1)
 for k in range(18):
     n = int(0.12 * R)
     u = np.arange(n) / n

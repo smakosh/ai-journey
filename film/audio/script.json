@@ -15,7 +15,7 @@
   { "id": "job", "text": "Today, I ask. One agent builds. Another one, that never saw the work, reviews it. And I decide." },
   { "id": "factory", "text": "Once, I let them run for forty two hours. They merged seventeen pull requests." },
   { "id": "personas", "text": "Fifty AI personas used my product, and found a bug I had never seen." },
-  { "id": "wrong", "text": "They also get things wrong. So do I. We counted almost half a million flights to predict an airline's earnings. Taking them all out changed nothing." },
+  { "id": "wrong", "text": "They also get things wrong. So do I. We used almost half a million flights from Eurocontrol to predict an airline's earnings. Leaving them all out changed nothing." },
   { "id": "best", "text": "My best year by hand was a hundred and thirteen pull requests." },
   { "id": "now", "text": "This year: one thousand, two hundred and twenty." },
   { "id": "days", "text": "On about as many days as in 2018." },

@@ -229,7 +229,7 @@ export function Again() {
 
 const TYPED: [string, string, string, number, number][] = [
   ["Cursor", "5 June 2025", "Implement the business logic for the chatbot...", cue("tools", 4), 0.8],
-  ["Claude Code", "22 October 2025", "Something is causing an API route to be called multiple times...", cue("tools", 6), 0.9],
+  ["Claude Code", "22 October 2025", "In apps/playground: Something is causing an API route...", cue("tools", 6), 0.9],
   ["Codex", "19 March 2026", "Hi", cue("tools", 9), 0.2],
   ["Empryo", "7 May 2026", "Hello", cue("tools", 11), 0.35],
 ];
@@ -277,6 +277,7 @@ export function Prompts() {
         <AgentLabel agent="Cursor">Cursor</AgentLabel>
         <AgentLabel agent="Claude Code">Claude Code</AgentLabel>
         <AgentLabel agent="Codex">Codex</AgentLabel>
+        <AgentLabel agent="opencode">opencode, DevPass Code</AgentLabel>
         <AgentLabel agent="Empryo">Empryo</AgentLabel>
       </Put>
     </>
@@ -428,15 +429,15 @@ export function Personas() {
 export function Wrong() {
   const t = useT();
   const fill = ramp(t, cue("wrong", 8), cue("wrong", 15) - cue("wrong", 8), (v) => v);
-  const strike = ramp(t, cue("wrong", 20), 0.7, easeInOut);
+  const strike = ramp(t, cue("wrong", 22), 0.7, easeInOut);
   const n = 484833 * easeInOut(fill);
-  const gone = t > cue("wrong", 23);
+  const gone = t > cue("wrong", 25);
   return (
     <>
       <Put x={300} y={90}>
         <Say size={92} parts={[["They also get things wrong.", cue("wrong")], "br", ["So do I.", cue("wrong", 5)]]} style={{ color: "var(--red)" }} />
       </Put>
-      <Put x={300} y={345} w={1500} o={gone ? 1 - 0.72 * ramp(t, cue("wrong", 23), 0.5) : 1}>
+      <Put x={300} y={345} w={1500} o={gone ? 1 - 0.72 * ramp(t, cue("wrong", 25), 0.5) : 1}>
         <svg viewBox="0 0 1500 390" width={1500} height={390} style={{ display: "block" }}>
           <defs>
             <pattern id="flights" width={15} height={15} patternUnits="userSpaceOnUse">
@@ -454,10 +455,14 @@ export function Wrong() {
       </svg>
       <Put x={300} y={780} o={ramp(t, cue("wrong", 8), 0.3)}>
         <p className="say" style={{ fontSize: 84, lineHeight: "90px"}}>{fmt(n)} flights</p>
-        <p style={{ fontSize: 36, lineHeight: "60px", color: "var(--soft)" }}>counted to predict an airline’s earnings</p>
+        <p style={{ fontSize: 36, lineHeight: "45px", marginTop: 9, color: "var(--soft)" }}>
+          recorded by EUROCONTROL,
+          <br />
+          used to predict an airline’s earnings
+        </p>
       </Put>
       <Put x={1215} y={780}>
-        <Say size={60} parts={[["Without them:", cue("wrong", 20)], "br", ["the same answer.", cue("wrong", 24), true]]} />
+        <Say size={60} parts={[["Without them:", cue("wrong", 22)], "br", ["the same answer.", cue("wrong", 26), true]]} />
       </Put>
     </>
   );
